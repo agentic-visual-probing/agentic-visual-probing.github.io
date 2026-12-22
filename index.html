@@ -1,80 +1,212 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Temporary test page for the Agentic Visual Probing project website.">
-    <title>Agentic Visual Probing</title>
-    <style>
-      * { box-sizing: border-box; }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Visual Probing: Open-Ended Scene Discovery with a Single-Photon Camera and Laser</title>
+  <meta name="description" content="An AI agent with sole control of an uncalibrated single-photon camera and scanning laser decides what to investigate about an unknown scene, and how.">
+  <meta property="og:title" content="Agentic Visual Probing">
+  <meta property="og:description" content="Open-ended scene discovery with a single-photon camera and laser, driven by an AI agent.">
+  <meta property="og:image" content="https://agentic-visual-probing.github.io/assets/fig2_scene_model.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1b2430; --quiet: #5b6673; --line: #e2e6ea; --soft: #f5f7f9;
+      --accent: #1367a7; --teal: #0e7268; --laser: #c2410c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background: #fff; font: 17px/1.6 "Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    img, video { max-width: 100%; }
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem 1.25rem;
-        background: #f5f7fb;
-        color: #18243b;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.6;
+    /* Header */
+    header { padding: 56px 0 8px; text-align: center; }
+    h1 { margin: 0 auto 18px; max-width: 900px; font-size: clamp(28px, 4.4vw, 42px); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+    h1 span { display: block; font-weight: 400; font-size: .72em; color: var(--quiet); margin-top: 6px; }
+    .authors { font-size: 19px; margin: 0; color: var(--quiet); }
+    .venue { color: var(--accent); font-weight: 600; margin: 6px 0 0; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; background: var(--text); color: #fff; font-weight: 600; font-size: 17px; }
+    .btn:hover { text-decoration: none; opacity: .85; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn.live { background: var(--laser); }
+    .btn.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { .btn.live::before { animation: none; } html { scroll-behavior: auto; } }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    h2 { margin: 0 0 6px; font-size: 30px; font-weight: 600; text-align: center; }
+    .lead { max-width: 760px; margin: 0 auto 24px; text-align: center; color: var(--quiet); }
+    hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0 0 24px; }
+    p { margin: 0 0 14px; }
+    .justify { text-align: justify; hyphens: auto; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 10px; font-size: 15.5px; color: var(--quiet); text-align: justify; line-height: 1.5; }
+    figcaption b { color: var(--text); }
+
+
+    /* Live */
+    #live { background: #0f1418; color: #e9eef2; }
+    #live h2 { color: #fff; }
+    #live .lead { color: #aab6c0; }
+    #live a { color: #7cc4ff; }
+    live-lab { --card: #182027; --quiet: #aab6c0; --line: #33404a; --accent: #ff8f66; --on-accent: #1b0f0a; color-scheme: dark; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; margin-bottom: 10px; border-radius: 999px; background: var(--laser); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .center { text-align: center; }
+    .twitch-note { margin-top: 18px; font-size: 15px; color: #aab6c0; text-align: center; }
+
+    /* Two-column */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
+
+    /* Replays */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .clip video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #000; }
+    .clip h3 { margin: 10px 0 2px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+    .clip .time { margin: 0 0 6px; font-size: 13.5px; color: var(--teal); font-weight: 600; }
+    .clip p:last-child { margin: 0; font-size: 15px; line-height: 1.5; color: var(--quiet); }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: -8px 0 28px; font-size: 15px; color: var(--quiet); }
+
+  </style>
+  <script type="module" src="live-lab.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Agentic Visual Probing<span>Open-Ended Scene Discovery with a Single-Photon Camera and Laser</span></h1>
+    <p class="authors">Massachusetts Institute of Technology &middot; University of Glasgow &middot; EPFL</p>
+    <div class="buttons">
+      <a class="btn" href="#replays">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Replays
+      </a>
+      <a class="btn live" href="#live">Watch live</a>
+    </div>
+  </header>
+
+  <section id="replays" class="wrap">
+    <p class="lead" style="margin-top: 28px; font-size: 21px;"><i>Given an open-ended task to find all information in the scene, an agent probes the environment</i></p>
+    <div class="legend">
+      <span><b>Main picture:</b> timelapse of the rig, 30&times; real time</span>
+      <span><b>Inset:</b> what the 32&times;32 SPAD camera recorded (log brightness)</span>
+    </div>
+    <div class="grid">
+      <article class="clip">
+        <video src="videos/05_hidden_object.mp4" poster="videos/05_hidden_object.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Seeing a hidden object</h3>
+        <p class="time">45 min of the agent's activity in 90 s</p>
+        <p>A plush toy is hidden behind a panel. The agent finds a mirror, scans the beam through it to image the object, and records the light the object scatters onto the wall for a second image and a depth map. It measures the toy's eye and nose.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/02_laser_scan.mp4" poster="videos/02_laser_scan.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>One laser scan, two images</h3>
+        <p class="time">50 min of the agent's activity in 99 s</p>
+        <p>The agent steers the laser across the scene over an 81&times;85 grid, using the camera as a time-gated detector (dual photography). From this single scan it builds both an image of the scene and a range map.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/03_label.mp4" poster="videos/03_label.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Reading a label with 32&times;32 pixels</h3>
+        <p class="time">29 min of the agent's activity in 58 s</p>
+        <p>The agent rescans the bottle's label in 0.75&nbsp;mm steps and deconvolves the result, resolving detail more than ten times finer than the camera's pixels: enough to read the IRN-BRU Zero label from over a metre away.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/04_cube_tiles.mp4" poster="videos/04_cube_tiles.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Tiles the camera never sees</h3>
+        <p class="time">44 min of the agent's activity in 87 s</p>
+        <p>The puzzle cube's tiles lie below the camera's field of view. The agent scans the beam over them and uses the light they scatter back into view to resolve tiles the camera never sees directly.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/10_bottle_steering.mp4" poster="videos/10_bottle_steering.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Steering the beam with a bottle</h3>
+        <p class="time">45 min of the agent's activity in 90 s</p>
+        <p>The agent sweeps the beam across the curved bottle, which throws a thin sheet of reflected light beyond the scanner's reach, &ldquo;a radar sweep of the space in front of the scene.&rdquo; The returns reveal the front of the rig and, via the bottle, the hidden object.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/08_clear_bottle.mp4" poster="videos/08_clear_bottle.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>What's inside the clear bottle?</h3>
+        <p class="time">45 min of the agent's activity in 90 s</p>
+        <p>The agent shines the beam through a clear bottle onto the wall and measures how much the light is delayed at hundreds of beam positions. Fitting ray-traced models, it infers a thin-walled vessel holding a liquid of refractive index about 1.32, filled to 44&nbsp;mm.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/11_vibrometry.mp4" poster="videos/11_vibrometry.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Feeling the wall vibrate</h3>
+        <p class="time">42 min of the agent's activity in 85 s</p>
+        <p>With the beam held still, the agent reads the camera at 103,000 frames per second and finds the wall's speckle modulated at 63.8&nbsp;Hz. Gating photons by arrival time separates the wall from a cable in front of it: only the wall vibrates.</p>
+      </article>
+      <article class="clip">
+        <video src="videos/13_flash_lidar.mp4" poster="videos/13_flash_lidar.jpg" muted loop playsinline controls preload="none"></video>
+        <h3>Flash lidar from stray light</h3>
+        <p class="time">22 min of the agent's activity in 44 s</p>
+        <p>The agent parks the beam out of view and uses the stray laser light that still reaches the scene as a flash. Timing every pixel at once gives a range map without scanning, which it repeats from five camera positions to check ranges by parallax.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="abstract" class="wrap">
+    <h2>Abstract</h2>
+    <hr class="rule">
+    <p class="justify">Language model (LM) agents now write software, conduct laboratory experiments, and perform scientific research with minimal human intervention. Computational imaging systems, however, are typically designed by experts to solve predefined tasks. In extreme environments such as the deep ocean and outer space, expert intervention is limited, and even the questions worth asking may only become apparent as a scene is explored. We introduce <i>Agentic Visual Probing</i>, an approach for open-ended scene discovery in which an LM agent autonomously decides what to investigate and how, adapting its measurements and analysis as it learns about a scene. We give an agent control of an uncalibrated prototype programmable single-photon avalanche diode (SPAD) array and scanning pulsed laser and task it with discovering as much as possible about an unknown scene. The agent formulates hypotheses, designs experiments, writes its own analysis code, and reports findings with supporting evidence and confidence estimates. Across 195 experiments over 64 hours, the agent calibrated its instrument, characterized materials, and reconstructed an object outside its direct line of sight. Our results suggest a path toward imaging systems that autonomously discover what to measure, how to measure it, and what can be learned from those measurements.</p>
+  </section>
+
+  <section id="live">
+    <div class="wrap">
+      <div class="center"><span class="badge">Live</span></div>
+      <h2>Ask the laser lab</h2>
+      <p class="lead">Send a request, and watch an AI model try it live with a laser and a single-photon camera in our lab.</p>
+      <live-lab></live-lab>
+      <p class="twitch-note">Stream not loading? Watch on <a href="https://www.twitch.tv/agenticvisualprobing" target="_blank" rel="noopener">twitch.tv/agenticvisualprobing</a>.</p>
+    </div>
+  </section>
+
+  <section id="approach" class="wrap">
+    <h2>Approach</h2>
+    <hr class="rule">
+    <div class="split">
+      <figure>
+        <img src="assets/fig1_overview.png" width="990" height="585" loading="lazy" alt="Diagram: the agent asks 'What can I see in the mirror?', controls a laser and a SPAD camera, and receives measurements. The laser reflects off a mirror onto a hidden object behind a panel, and light returns to the SPAD.">
+      </figure>
+      <div>
+        <p>Given an open-ended goal, <i>&ldquo;find out as much as you can about the scene,&rdquo;</i> the agent poses its own questions, designs experiments to answer them, and uses the results to decide what to investigate next. Is the instrument calibrated? What are the surfaces made of? Is anything hidden from direct view?</p>
+        <p>The rig combines a pulsed laser, a two-axis galvanometer beam scanner, and a 32&times;32 SPAD camera on a translation stage. Each pixel can time the first photon or count photons. The agent (Claude Fable 5.2, running headless in Claude Code) was given the hardware specifications, but no scanner scale, lens parameters, exact timer behavior, or scene information. It can run only Python, through a library that gives it sole access to the hardware.</p>
+        <p>Human intervention is limited to appending instructions between sessions, approximating the intermittent supervision available in remote deployments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="motivation" class="wrap" style="padding-bottom: 56px">
+    <h2>Why autonomous probing?</h2>
+    <hr class="rule">
+    <figure>
+      <a href="assets/figure_remote_probing_schematic.png"><img src="assets/figure-small.webp" width="1600" height="789" loading="lazy" alt="Drawing of a Mars rover and a deep-sea robot. Each scans the rocks around it with a laser and a single-photon camera, finds an object hidden from view through light that bounces off the rocks, and builds a 3D model on board."></a>
+      <figcaption>Nobody can steer a Mars rover or an untethered deep-sea robot in real time. There, scenes are hard to anticipate, instruments drift out of calibration, and even the questions worth asking only become apparent through exploration, so an agent on board could decide what to scan next.</figcaption>
+    </figure>
+  </section>
+
+  <script>
+    // Play each replay only while it is on screen, so the page doesn't download all eight at once.
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting && !reduce && !target.dataset.paused) target.play().catch(() => {});
+        else if (!isIntersecting) target.pause();
       }
-
-      main {
-        width: 100%;
-        max-width: 40rem;
-        padding: clamp(1.5rem, 5vw, 3rem);
-        background: #fff;
-        border: 1px solid #dfe5ee;
-        border-radius: 1rem;
-      }
-
-      .label {
-        color: #3154a4;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0.75rem 0;
-        font-size: clamp(2rem, 7vw, 3rem);
-        line-height: 1.15;
-      }
-
-      p { margin: 1rem 0; }
-      .lead { font-size: 1.2rem; }
-
-      a {
-        color: #234aa4;
-        text-underline-offset: 0.2em;
-        overflow-wrap: anywhere;
-      }
-
-      a:focus-visible {
-        outline: 3px solid #234aa4;
-        outline-offset: 4px;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <span class="label">Deployment test</span>
-      <h1>Agentic Visual Probing</h1>
-      <p class="lead">Project website coming soon.</p>
-      <p>
-        If you're viewing this page at
-        <a href="https://agentic-visual-probing.github.io/">
-          agentic-visual-probing.github.io
-        </a>,
-        GitHub Pages is serving this test page successfully.
-      </p>
-      <p>
-        <a href="https://github.com/agentic-visual-probing/agentic-visual-probing.github.io">
-          View repository
-        </a>
-      </p>
-    </main>
-  </body>
+    }, { threshold: 0.4 });
+    for (const video of document.querySelectorAll(".clip video")) {
+      seen.observe(video);
+      // Respect a viewer who pauses a clip by hand.
+      video.addEventListener("pause", () => { if (video.matches(":hover, :focus-within")) video.dataset.paused = "1"; });
+      video.addEventListener("play", () => delete video.dataset.paused);
+    }
+  </script>
+</body>
 </html>

@@ -1,6 +1,6 @@
 // The live video and the request form as one element, for any page of this site:
 //
-//   <script type="module" src="/live/live-lab.js"></script>
+//   <script type="module" src="/live-lab.js"></script>
 //   <live-lab></live-lab>
 //
 // Its styles and ids stay inside it, so they can't clash with the rest of the page. What you put between the two tags
