@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a request, and watch an AI model try it live with a laser and a single-photon camera in our lab.">
+  <title>Ask the laser lab</title>
+  <style>
+    :root { color-scheme: light dark; --page: #f6f7f6; --text: #17201b; --quiet: #56615a; --link: #0b6b3f; }
+    @media (prefers-color-scheme: dark) { :root { --page: #121513; --text: #e9efeb; --quiet: #a3b0a8; --link: #5fd598; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.5 system-ui, sans-serif; }
+    main { max-width: 84rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.2; text-wrap: balance; }
+    p { margin: 0 0 1rem; }
+    figure { margin: 1rem 0 0; }
+    figure img { display: block; width: 100%; height: auto; border-radius: .5rem; background: #fff; }
+    figcaption { margin-top: .6rem; color: var(--quiet); font-size: .9375rem; }
+    a { color: var(--link); }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  </style>
+  <script type="module" src="live-lab.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Ask the laser lab</h1>
+    <p>Send a request, and watch an AI model try it live with a laser and a single-photon camera in our lab.</p>
+    <live-lab>
+      <figure>
+        <img src="figure-small.webp" width="1600" height="789" loading="lazy" alt="Drawing of a Mars rover and a deep-sea robot. Each scans the rocks around it with a laser and a single-photon camera, finds an object hidden from view through light that bounces off the rocks, and builds a 3D model on board.">
+        <figcaption>Why we're trying this: nobody can steer a Mars rover or an untethered deep-sea robot in real time, so an AI agent on board could decide what to scan next. <a href="figure_remote_probing_schematic.png" target="_blank" rel="noopener">Open the picture full size</a></figcaption>
+      </figure>
+    </live-lab>
+  </main>
+</body>
+</html>
