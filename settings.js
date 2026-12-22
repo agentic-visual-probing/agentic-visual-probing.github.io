@@ -4,7 +4,7 @@ export const settings = {
   // The link to the stream, such as https://youtu.be/... Leave it empty while there is no video.
   // For Twitch: https://player.twitch.tv/?channel=YOUR-CHANNEL
   // For Cloudflare Stream: any link to the live input that starts with https://customer-
-  video: "https://player.twitch.tv/?channel=jlradford",
+  video: "https://player.twitch.tv/?channel=agenticvisualprobing",
   // YouTube only shows live streams on other sites if the channel has "Advanced features". If it doesn't, change this to
   // false: the page then has a button that opens the stream on YouTube.
   player: true,
