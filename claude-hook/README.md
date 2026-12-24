@@ -4,7 +4,7 @@ Viewers can type anything into the request form. With this hook, Claude Code ask
 
 ## Set it up
 
-You need Python 3 and Claude Code 2.1.309 or newer, signed in. Both have to work in a terminal as `python` and `claude`. If Python has another name there, such as `python3`, change it in `settings.json`.
+You need Python 3.8 or newer, and Claude Code 2.1.309 or newer, signed in. Both have to work in a terminal as `python` and `claude`. If Python has another name there, such as `python3`, change it in `settings.json`.
 
 1. Copy this folder into the folder in which Claude runs the experiment.
 2. In `rules.md`, correct the list of what is in the scene. What may run and what may not is in there too.
