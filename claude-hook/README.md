@@ -20,6 +20,8 @@ Put the line `Request from a viewer:` before each request. Without it, a request
 
 The hook checks everything in that session, including what you type yourself.
 
+When a request is turned away, its text can end up back in the input box. Clear the box before you enter the next one.
+
 `settings.json` also turns off two things in that session:
 
 - Background tasks, because Claude Code sends their results through the hook too, and it would turn them away.
