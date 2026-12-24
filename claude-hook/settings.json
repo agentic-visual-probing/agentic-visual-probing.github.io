@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/claude-hook/check_request.py"],
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "env": { "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1" },
+  "disableClaudeAiConnectors": true
+}

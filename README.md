@@ -21,6 +21,10 @@ To check the page before you open the pull request, run `python -m http.server` 
 
 The page shows one video at a time, so `video` has to be changed back for the live show.
 
+## Check viewers' requests
+
+With the hook in `claude-hook/`, Claude Code checks every request before it runs it, so nobody has to approve requests by hand. [Its README](claude-hook/README.md) says how to set it up.
+
 ## Use it on another page of this site
 
 ```html
